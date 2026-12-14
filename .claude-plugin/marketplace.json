@@ -1,0 +1,5 @@
+{
+  "name": "opencodify",
+  "owner": { "name": "Amit Chaudhary" },
+  "plugins": [{ "name": "opencodify-claude", "source": "./opencodify-claude" }]
+}
