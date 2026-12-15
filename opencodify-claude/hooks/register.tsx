@@ -3,6 +3,8 @@ import type { Register } from 'claude-code'
 const ACCENT_BLUE = '#7699fe'
 const PANEL_GREY = '#141414'
 const USER_TEXT_WHITE = '#ffffff'
+// Taller than any prompt panel; the bar's Box clips it to the panel's height.
+const PROMPT_BAR_LINES = Array(500).fill('┃').join('\n')
 
 const STATUS_GREY = '128;128;128'
 const STATUS_DIM = '96;96;96'
@@ -68,8 +70,18 @@ export const register: Register = on => {
 
     return (
       <Box flexDirection="row" marginTop={1} marginLeft={2}>
-        <Box width={1} backgroundColor={ACCENT_BLUE} />
-        <Box flexGrow={1} backgroundColor={PANEL_GREY} paddingX={2} paddingY={1}>
+        <Box
+          position="absolute"
+          top={0}
+          bottom={0}
+          left={0}
+          width={1}
+          overflow="hidden"
+          backgroundColor={PANEL_GREY}
+        >
+          <Text color={ACCENT_BLUE}>{PROMPT_BAR_LINES}</Text>
+        </Box>
+        <Box flexGrow={1} marginLeft={1} backgroundColor={PANEL_GREY} paddingX={2} paddingY={1}>
           <Text color={USER_TEXT_WHITE}>{e.props.text}</Text>
         </Box>
       </Box>
